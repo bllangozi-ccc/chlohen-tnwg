@@ -1,6 +1,18 @@
 # ChloHen TNWG — Zcash Testnet wallet generator
 
-**TNWG now has its own repository: https://github.com/bllangozi-ccc/chlohen-tnwg.** This copy is kept in step for the download zip.
+**Testnet only. Not independently audited. Not endorsed by Zcash.** Never send real ZEC to these addresses.
+
+- Use it in your browser: https://jacknrose.co.uk/tnwg/offline (one file that cannot reach the network)
+- Download, checksums and signature: https://jacknrose.co.uk/downloads
+- Help, setting by setting: https://jacknrose.co.uk/community/p/25
+- Free Testnet TAZ: https://jacknrose.co.uk/faucet-taz
+
+**Build the page yourself.** `web/build.sh` builds `web/tnwg-offline.html` reproducibly: the same commit gives the same
+SHA-256 as the published file. The SHA256SUMS list on the downloads page is signed with our ML-DSA-65 release key.
+
+**Layout.** `src/` is the native tool, `tnwg.py` the command line, `web/` the offline page (Rust core compiled to
+WebAssembly, `web/page/template.html`, `web/build.sh`, browser tests), `lib/chlohen_key.py` the Shamir splitting
+(GF(2⁸)) shared with our other ChloHen tools, `tests/` the official zcash-test-vectors checks.
 
 ChloHen TNWG makes Zcash **Testnet** wallet keys whose seed only ever exists as ChloHen sections. Any `need` of the sections rebuild the seed in memory. The whole seed is never written to disk or shown, unless you ask for the 24 words to import into a Testnet wallet.
 
@@ -14,8 +26,6 @@ python3 tnwg.py phrase WALLET/tnwg.public.json SECTION SECTION      # only on a 
 ```
 
 `tnwg.public.json` holds the viewing keys, the addresses, the seed fingerprint (ZIP 32) and a check for each section. It contains no secret. A section that is altered or renumbered, comes from another seed, or doesn't rebuild the keys in the public file is refused, with a stable error code.
-
-**With RoseByte.** Each section can be sent to its holder sealed to their quantum-safe ChloHen-PQ key (`rba2 pack DIR out.rba2 --seal-to KEY.public.json`). The public file can be signed with a ChloHen-PQ signing key (`rba2 sign`), so a holder who runs `rba2 checksig` can tell that no address in it has been swapped.
 
 **Checks.** `cargo test --release` compares the derivation with the official zcash-test-vectors: all 60 unified-address rows, 36 viewing-key parts and 6 complete address strings match. The vectors are Mainnet, so the test runs the same code with Mainnet parameters. `python3 test_tnwg.py` runs 49 checks on the ChloHen side. The generated Testnet addresses were validated by a Zebra 8.0.0-rc.1 Testnet node (`validateaddress` / `z_validateaddress`), which also rejected a Mainnet address and a unified address with one character changed.
 
