@@ -8,7 +8,8 @@
 - Free Testnet TAZ: https://jacknrose.co.uk/faucet-taz
 
 **Build the page yourself.** `web/build.sh` builds `web/tnwg-offline.html` reproducibly: the same commit gives the same
-SHA-256 as the published file. The SHA256SUMS list on the downloads page is signed with our ML-DSA-65 release key.
+SHA-256 as the published file. The toolchain is pinned and `build.sh` checks it: rustc 1.97.0 and Ubuntu clang 18.1.3
+(the C compiler shapes the WebAssembly too). On macOS, use the Docker recipe in `web/README.md`. The SHA256SUMS list on the downloads page is signed with our ML-DSA-65 release key.
 
 **Layout.** `src/` is the native tool, `tnwg.py` the command line, `web/` the offline page (Rust core compiled to
 WebAssembly, `web/page/template.html`, `web/build.sh`, browser tests), `lib/chlohen_key.py` the Shamir splitting
